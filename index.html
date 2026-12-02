@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18265e">
+  <title>Контрольная работа</title>
+  <link rel="stylesheet" href="./css/style.css?v=3">
+  <script type="module" src="./js/app.js?v=5"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Контрольная работа</span>
+    </div>
+  </header>
+  <main class="workspace">
+    <noscript><p>Для проведения контрольной работы включите JavaScript.</p></noscript>
+
+    <section id="auth" class="panel entrance" hidden aria-labelledby="auth-title">
+      <div class="entrance-copy">
+        <div class="lock-mark" aria-hidden="true"></div>
+        <h1 id="auth-title" tabindex="-1">Вход ученика</h1>
+        <p class="lead">Введите пароль для начала контрольной работы.</p>
+      </div>
+      <form id="auth-form" class="form-stack" autocomplete="off">
+        <div class="field">
+          <label for="auth-password">Пароль</label>
+          <input id="auth-password" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+        </div>
+        <p id="auth-error" class="error" role="alert" hidden></p>
+        <div class="actions">
+          <button type="submit">Продолжить</button>
+          <button id="previous-result" type="submit" value="result" class="secondary" hidden>Открыть результаты</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="setup" class="panel" hidden aria-labelledby="setup-title">
+      <h1 id="setup-title" tabindex="-1">Данные ученика</h1>
+      <form id="setup-form" class="form-stack" autocomplete="off">
+        <div class="fields-two">
+          <div class="field">
+            <label for="first-name">Имя</label>
+            <input id="first-name" maxlength="80" required>
+          </div>
+          <div class="field">
+            <label for="last-name">Фамилия</label>
+            <input id="last-name" maxlength="80" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="group">Группа</label>
+          <select id="group" required><option value="">Выберите группу</option></select>
+        </div>
+        <div class="test-summary" id="test-summary" hidden>
+          <h2>Состав контрольной</h2>
+          <ol id="test-list"></ol>
+        </div>
+        <p class="muted">Контрольная начнётся после перехода в полноэкранный режим.</p>
+        <p id="setup-error" class="error" role="alert" hidden></p>
+        <div class="actions">
+          <button type="submit" id="start">Начать контрольную работу</button>
+          <button type="button" class="secondary" id="setup-back">Вернуться ко входу</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="testing" class="panel question-panel" hidden aria-labelledby="question-title">
+      <p class="eyebrow" id="student-caption"></p>
+      <div class="progress-line">
+        <span id="test-caption"></span>
+        <span id="question-number"></span>
+      </div>
+      <progress id="progress" aria-label="Прогресс контрольной работы"></progress>
+      <p id="last-warning" class="notice" role="status" hidden>Зафиксировано два нарушения. Следующее нарушение аннулирует работу.</p>
+      <p id="question-context" class="question-context muted" hidden></p>
+      <form id="answer-form">
+        <fieldset aria-labelledby="question-title">
+          <legend id="question-title" tabindex="-1"></legend>
+          <pre id="question-code" class="question-code" hidden><code id="question-code-text"></code></pre>
+          <div id="options" class="options"></div>
+        </fieldset>
+        <div class="actions">
+          <button type="submit" id="confirm-answer" disabled>Подтвердить ответ</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="coding" class="panel coding-panel" hidden aria-labelledby="coding-title">
+      <h1 id="coding-title" tabindex="-1">Практика</h1>
+      <p id="coding-student" class="lead"></p>
+      <div class="actions coding-tabs" id="coding-tasks" role="group" aria-label="Практические задания"></div>
+      <div class="coding-layout">
+        <div class="practice-instructions">
+          <h2 id="coding-task-name"></h2>
+          <ol id="coding-instructions"></ol>
+          <div id="coding-examples"></div>
+        </div>
+        <div class="coding-work">
+          <div class="coding-editor-head">
+            <label id="coding-filename" for="coding-fallback"></label>
+            <span id="coding-editor-help" class="muted"></span>
+          </div>
+          <div id="coding-editor" data-coding-edit hidden></div>
+          <textarea id="coding-fallback" data-coding-edit spellcheck="false" autocapitalize="none" autocomplete="off" aria-label="Код C++"></textarea>
+          <p id="coding-input-help" class="muted coding-input-help" hidden>Перенесите пример из блока «Что ввести» в поле «Входные данные» и нажмите «Запустить».</p>
+          <p id="coding-python-help" class="muted coding-input-help" hidden>Файлы, которые создаёт программа, доступны до конца её запуска.</p>
+          <div id="coding-console" class="coding-console">
+            <div class="field">
+              <label for="coding-input">Входные данные</label>
+              <textarea id="coding-input" data-coding-edit spellcheck="false" autocapitalize="none" autocomplete="off" aria-describedby="coding-input-help"></textarea>
+            </div>
+            <div class="field">
+              <span id="coding-output-label">Вывод и ошибки</span>
+              <pre id="coding-output" aria-labelledby="coding-output-label"></pre>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="coding-run" type="button">Запустить</button>
+            <button id="coding-stop" type="button" class="secondary" disabled>Остановить</button>
+            <span id="coding-status" role="status"></span>
+          </div>
+          <div id="coding-preview" class="preview-panel" hidden>
+            <h2>Предпросмотр страницы</h2>
+            <div id="coding-preview-viewport" class="preview-viewport"></div>
+          </div>
+        </div>
+      </div>
+      <div class="actions coding-finish">
+        <button id="coding-finish" type="button" class="secondary">Завершить практику</button>
+      </div>
+      <div id="coding-finish-confirm" class="inset form-stack" hidden>
+        <p>После сдачи код будет сохранён для преподавателя.</p>
+        <div class="actions">
+          <button id="coding-submit" type="button">Сдать работу</button>
+          <button id="coding-continue" type="button" class="secondary">Продолжить работу</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="locked" class="lock-screen" hidden aria-labelledby="locked-title">
+      <div class="lock-content">
+        <h1 id="locked-title" tabindex="-1">Внимание! Нарушение правил контрольной работы</h1>
+        <p>Обнаружена попытка выхода из защищенного режима тестирования.</p>
+        <p><strong>Позовите преподавателя.</strong></p>
+        <dl id="lock-details" class="details"></dl>
+        <p id="lock-warning" class="notice" hidden>Следующее нарушение аннулирует работу.</p>
+        <form id="unlock-form" class="form-stack" autocomplete="off">
+          <div class="field">
+            <label for="unlock-password">Пароль преподавателя</label>
+            <input id="unlock-password" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+          </div>
+          <p id="unlock-error" class="error" role="alert" hidden></p>
+          <div class="actions">
+            <button type="submit" value="unlock">Разблокировать и вернуться к работе</button>
+            <button type="submit" value="reset" class="secondary">Сбросить нарушения и продолжить</button>
+            <button type="submit" value="cancel" class="secondary">Аннулировать попытку</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="result" class="panel" hidden aria-labelledby="result-title">
+      <h1 id="result-title" tabindex="-1">Результат контрольной</h1>
+      <p id="result-message" class="notice" hidden></p>
+      <dl id="result-details" class="details result-details"></dl>
+      <section id="practical-assignment" class="practical-assignment" aria-labelledby="practical-title" hidden>
+        <h2 id="practical-title">Практическое задание</h2>
+        <p class="practice-topic" id="practical-topic"></p>
+        <p id="practical-hint" class="muted"></p>
+        <details id="practical-facts" class="practice-facts" hidden>
+          <summary>Факты для доклада</summary>
+          <ul id="practical-fact-list"></ul>
+        </details>
+        <div id="practical-instructions" class="form-stack"></div>
+      </section>
+      <div id="practice-summary" hidden>
+        <h2>Оценки за практику</h2>
+        <ul id="practice-list"></ul>
+      </div>
+      <p id="practice-status" class="muted" hidden>Итоговая оценка появится после проверки практики.</p>
+      <div class="grade" id="grade-box" hidden>
+        <span>Итоговая оценка</span><strong id="final-grade"></strong>
+      </div>
+      <div id="result-actions" class="actions">
+        <button id="practice-open" type="button" class="secondary">Проверить практику</button>
+        <button id="resume-open" type="button" class="secondary">Разрешить продолжение</button>
+        <button id="save-result" type="button" class="secondary" hidden>Сохранить результат как</button>
+        <button id="next-student" type="button">Следующий ученик</button>
+      </div>
+      <p id="save-result-status" class="muted" role="status" hidden></p>
+      <form id="result-unlock-form" class="form-stack inset" autocomplete="off" hidden>
+        <div class="field">
+          <label for="result-password">Пароль преподавателя</label>
+          <input id="result-password" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+        </div>
+        <p id="result-error" class="error" role="alert" hidden></p>
+        <div class="actions">
+          <button id="result-unlock-action" type="submit"></button>
+          <button id="result-unlock-back" type="button" class="secondary">Отмена</button>
+        </div>
+      </form>
+      <section id="theory-review" class="result-review theory-review" aria-labelledby="theory-review-title" hidden>
+        <h2 id="theory-review-title">Разбор тестов</h2>
+        <div id="test-reviews" class="form-stack"></div>
+      </section>
+    </section>
+
+    <section id="practice" class="panel" hidden aria-labelledby="practice-title">
+      <h1 id="practice-title" tabindex="-1">Проверка практики</h1>
+      <p class="lead" id="practice-student"></p>
+      <p class="practice-help">Отметьте требования, которые ученик выполнил.</p>
+      <form id="practice-form" class="form-stack" autocomplete="off">
+        <div id="practice-rows" class="form-stack"></div>
+        <p id="practice-legacy" class="notice" hidden>При сохранении прежние практические баллы будут заменены результатами этой проверки.</p>
+        <div class="grade practice-preview">
+          <span>Итоговая оценка</span><strong id="practice-preview-final" aria-live="polite"></strong>
+        </div>
+        <div class="actions">
+          <button type="submit">Сохранить оценки</button>
+          <button id="practice-back" type="button" class="secondary">Отмена</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="unavailable" class="panel" hidden aria-labelledby="unavailable-title">
+      <h1 id="unavailable-title" tabindex="-1">Работа приостановлена</h1>
+      <p id="unavailable-message" class="lead" role="alert"></p>
+      <button id="reload" type="button">Обновить страницу</button>
+    </section>
+  </main>
+</body>
+</html>
