@@ -1,4 +1,4 @@
-import { cppTests } from './cpp-questions.js';
+import { cppTests, previousCppTests } from './cpp-questions.js?v=2';
 import { biTests } from './bi-questions.js';
 import { previousPythonAdvancedTests, pythonAdvancedTests, pythonBasicTests } from './python-questions.js?v=2';
 
@@ -128,7 +128,7 @@ export const groups = [
   officeGroup('9i', '9I', true),
   officeGroup('9h', '9H', true),
   officeGroup('9l', '9L', true),
-  createGroup('2ac', '2IT', cppTests, 'cpp'),
+  createGroup('2ac', '2IT', cppTests, 'cpp', '2ac-v2'),
   createGroup('bi', 'BI · Бизнес-информатика', biTests, 'web'),
   createGroup('1it', '1IT', pythonAdvancedTests, 'python-advanced', '1it-v2'),
   createGroup('2ek1', '2ЭК1', pythonBasicTests, 'python-basic'),
@@ -136,6 +136,7 @@ export const groups = [
 
 // Прежние варианты групп нужны для восстановления сохранённых попыток.
 export const previousGroups = [
+  createGroup('2ac', '2IT', previousCppTests, 'cpp-previous'),
   createGroup('1it', '1IT', previousPythonAdvancedTests, 'python-advanced-previous'),
   officeGroup('law', 'Юриспруденция'),
   {

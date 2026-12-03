@@ -1,9 +1,9 @@
 import { BLOCK_POINTS, MAX_VIOLATIONS, TEST_POINTS, isStudentPassword, isTeacherPassword } from './config.js?v=2';
-import { groups, previousGroups } from './questions.js?v=2';
+import { groups, previousGroups } from './questions.js?v=3';
 import { createAttempt, currentQuestion, findAttemptGroup, isUnfinished, recordAnswer, recordViolation } from './attempt.js?v=3';
 import { AttemptStorage, ATTEMPT_KEY } from './storage.js';
 import { calculateResult, grade } from './grading.js';
-import { getPracticePlan, scorePractice } from './practice.js?v=4';
+import { getPracticePlan, scorePractice } from './practice.js?v=5';
 import { renderPracticeExamples } from './practice-examples.js';
 import { answerLabels, markLabel, reviewPractice, reviewTests } from './result-review.js?v=2';
 import { saveResultDocument } from './result-export.js?v=2';

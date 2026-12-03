@@ -1,4 +1,4 @@
-import { cppPractice } from './cpp-practice.js?v=2';
+import { cppPractice, previousCppPractice } from './cpp-practice.js?v=3';
 import { biPractice } from './bi-practice.js?v=2';
 import { advancedPythonPractice, basicPythonPractice, previousAdvancedPythonPractice } from './python-practice.js?v=3';
 
@@ -81,12 +81,13 @@ export function getPracticePlan(program) {
       assignments: pythonAssignments,
     };
   }
-  if (program === 'cpp') {
+  if (program === 'cpp' || program === 'cpp-previous') {
+    const assignments = program === 'cpp' ? cppPractice : previousCppPractice;
     return {
-      topic: 'Три программы на C++',
+      topic: assignments.length === 1 ? 'Одна программа на C++' : 'Три программы на C++',
       hint: 'Код и результаты последних запусков доступны преподавателю в разделе проверки.',
       editor: 'cpp',
-      assignments: cppPractice,
+      assignments,
     };
   }
   if (program === 'web') {
